@@ -2,7 +2,7 @@
 
 class User{
 	public static function loggedIn(){
-		if(isset($_COOKIE['emr-user']) && $_COOKIE['emr-user'] != ""){
+		if(isset($_COOKIE['emr-user']) && $_COOKIE['emr-user'] != "" && Db::count(Db::fetch("users", "", "token = ? ", $_COOKIE['emr-user'], "", "", 1))){
 			return true; 
 		}
 		return false; 
